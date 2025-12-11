@@ -1,0 +1,237 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.5);
+    --danger-color: #ef4444;
+    --danger-glow: rgba(239, 68, 68, 0.5);
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.timer-card {
+    background: var(--card-bg);
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    /* Increased width for progress bar */
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timer-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-color), #8b5cf6);
+}
+
+.title {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.time-display {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px var(--accent-glow);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.status-message {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    height: 1.5rem;
+    opacity: 0.8;
+    transition: color 0.3s ease;
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, var(--accent-color), #2563eb);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: var(--font-family);
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 3rem;
+    z-index: 10;
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px var(--accent-glow);
+}
+
+.reset-btn:active {
+    transform: translateY(1px);
+}
+
+.btn-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.reset-btn:hover .btn-glow {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Progress Bar Styles */
+.progress-container {
+    margin-top: 1rem;
+    width: 100%;
+    position: relative;
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 100%;
+    /* Starts full */
+    background: linear-gradient(90deg, var(--accent-color), #8b5cf6);
+    border-radius: 10px;
+    transition: width 1s linear, background 0.3s ease;
+    box-shadow: 0 0 10px var(--accent-glow);
+    transform-origin: left;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0 2px;
+}
+
+.overtime-text {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--danger-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    text-shadow: 0 0 20px var(--danger-glow);
+    height: 0;
+    /* Hide when not active to avoid spacing issues */
+    overflow: hidden;
+}
+
+/* Overtime State */
+.timer-card.overtime {
+    border-color: var(--danger-color);
+}
+
+.timer-card.overtime .time-display {
+    color: var(--danger-color);
+    text-shadow: 0 0 30px var(--danger-glow);
+}
+
+.timer-card.overtime .status-message {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+.timer-card.overtime::before {
+    background: linear-gradient(90deg, var(--danger-color), #fca5a5);
+}
+
+.timer-card.overtime .progress-bar {
+    background: var(--danger-color);
+    box-shadow: 0 0 15px var(--danger-glow);
+    width: 0% !important;
+    /* Ensure it stays empty */
+}
+
+.timer-card.overtime .overtime-text {
+    opacity: 1;
+    transform: translateY(0);
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+    .time-display {
+        font-size: 3.5rem;
+    }
+
+    .timer-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .progress-labels span:nth-child(even) {
+        display: none;
+        /* Hide every other label on small screens */
+    }
+}
